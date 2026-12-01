@@ -1,9 +1,10 @@
 using System;
+using System.Globalization;
 
 namespace xcite.logging;
 
 /// <summary> Log level enumeration </summary>
-public class ELogLevel {
+public sealed class ELogLevel {
     
     /// <summary> Flag to set that no message is logged. </summary>
     public static readonly ELogLevel None  = new("NONE ", -1);
@@ -66,10 +67,10 @@ public class ELogLevel {
     /// </summary>
     public static bool TryParse(string value, out ELogLevel level) {
         level = None;
-        string lcval = value.ToLower();
+        string lcval = value.ToLower(CultureInfo.InvariantCulture).Trim();
         for (int i = -1, ilen = Values.Length; ++i != ilen;) {
             ELogLevel lgLvl = Values[i];
-            string lgLvlName = lgLvl._name.ToLower();
+            string lgLvlName = lgLvl._name.ToLower(CultureInfo.InvariantCulture).Trim();
             if (lgLvlName != lcval) continue;
                 
             level = lgLvl;
